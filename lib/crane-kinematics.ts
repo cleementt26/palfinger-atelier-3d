@@ -91,10 +91,10 @@ export const SEQUENCE_PHASES = [
   {from:62,to:100,title:"Sortie des extensions",short:"Télescoper"},
 ] as const;
 export function sequencePhase(progress:number) {return SEQUENCE_PHASES.find(p=>progress<p.to)??SEQUENCE_PHASES[3];}
-export function sequencePose(progress:number,rotation=-12):JointPose {
+export function sequencePose(progress:number,rotation=0):JointPose {
   const p=clamp(progress,0,100);
   return {boom:p<18?mix(70,82,smoother(p/18)):p<48?82:mix(82,36,smoother((p-48)/14)),
-    knuckle:mix(-155,-18,smoother((p-18)/30)),extension:100*smoother((p-62)/38),rotation};
+    knuckle:p<48?mix(-155,-82,smoother((p-18)/30)):mix(-82,-18,smoother((p-54)/15)),extension:100*smoother((p-62)/38),rotation};
 }
 export const INITIAL_JOINTS=sequencePose(58);
 
@@ -113,7 +113,7 @@ export class CraneMotion {
   private springs:Record<keyof JointPose,Spring>;
   private progressSpring:Spring;
   private route:JointPose[]=[];
-  constructor(progress=58,rotation=-12){this.pose=sequencePose(progress,rotation);this.progress=progress;this.progressSpring={value:progress,velocity:0};this.springs=Object.fromEntries(Object.entries(this.pose).map(([key,value])=>[key,{value,velocity:0}])) as Record<keyof JointPose,Spring>;}
+  constructor(progress=58,rotation=0){this.pose=sequencePose(progress,rotation);this.progress=progress;this.progressSpring={value:progress,velocity:0};this.springs=Object.fromEntries(Object.entries(this.pose).map(([key,value])=>[key,{value,velocity:0}])) as Record<keyof JointPose,Spring>;}
   hold(){this.progressSpring={value:this.progress,velocity:0};for(const key of Object.keys(this.springs) as (keyof JointPose)[])this.springs[key]={value:this.pose[key],velocity:0};}
   step(command:MotionCommand,dt:number,speed=1) {
     dt=clamp(dt,0,.1)*speed;

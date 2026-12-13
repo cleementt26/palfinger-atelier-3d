@@ -15,7 +15,7 @@ export function createCrane(simple=false) {
   const root=new THREE.Group();root.name="PK 53002 SH · illustrative articulated assembly";
   const materials=new Map<string,THREE.MeshStandardMaterial>();
   const sourceGeometries=new Set<THREE.BufferGeometry>(),geometryCache=new Map<string,THREE.BufferGeometry>();
-  const paint={red:0xc62525,redEdge:0xb51e20,dark:0x252a2e,cover:0x333a3e,steel:0xaab7bf,machined:0x6b777e,yellow:0xfddb30,rubber:0x101416};
+  const paint={red:0xc51419,redEdge:0x9b1012,dark:0x252a2e,cover:0x333a3e,steel:0xaab7bf,machined:0x6b777e,yellow:0xfddb30,rubber:0x101416};
   const material=(color:number,part:PartId,metalness=.38,roughness=.35)=>{
     const key=`${color}-${part}-${metalness}-${roughness}`;
     if(!materials.has(key))materials.set(key,new THREE.MeshStandardMaterial({color,metalness,roughness}));
@@ -65,7 +65,7 @@ export function createCrane(simple=false) {
   // The official supplied SVG is triangulated, preserving the actual wordmark
   // and its 107:23 proportion in WebGL and in the texture-free SVG fallback.
   const logoPaths=new SVGLoader().parse(palfingerLogoSvg).paths;
-  const sourceLogoShapes=logoPaths.flatMap(path=>SVGLoader.createShapes(path).map(shape=>({shape,color:path.color.getHex()})));
+  const sourceLogoShapes=logoPaths.flatMap(path=>path.toShapes().map(shape=>({shape,color:path.color.getHex()})));
   let logoFaces=sourceLogoShapes;
   if(simple) {
     // SVGRenderer sorts triangles by centroid depth, not with a depth buffer.
@@ -322,7 +322,7 @@ export function createCrane(simple=false) {
   const skeleton=new THREE.Line(skeletonGeometry,new THREE.LineBasicMaterial({color:0xe29d00,depthTest:false,transparent:true,opacity:.95}));skeleton.renderOrder=22;axes.add(skeleton);
   let mechanism=false;
   function showMechanism(show:boolean){if(show===mechanism)return;mechanism=show;axes.visible=show;for(const mat of materials.values()){mat.transparent=show;mat.opacity=show?.31:1;mat.depthWrite=!show;mat.needsUpdate=true;}}
-  const markers:Record<PartId,THREE.Object3D>={base:anchor(root,[0,1.08,2.65]),column:anchor(turret,[-.32,.82,.55]),main:anchor(shoulder,[1.38,.34,.42]),knuckle:anchor(elbow,[1.45,.32,.35]),extensions:anchor(stages[3],[1.1,.15,.25])};
+  const markers:Record<PartId,THREE.Object3D>={base:anchor(root,[0,1.08,2.65]),column:anchor(turret,[-.32,.82,.55]),main:anchor(shoulder,[1.38,.34,.42]),knuckle:anchor(elbow,[1.45,.32,.35]),extensions:anchor(stages[5],[2.12,.08,.23])};
   const va=new THREE.Vector3(),vb=new THREE.Vector3(),direction=new THREE.Vector3(),normal=new THREE.Vector3(),right=new THREE.Vector3(),basis=new THREE.Matrix4();
   const poseCache:JointPose={...INITIAL_JOINTS};
   function setPose(pose:JointPose) {
