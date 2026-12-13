@@ -75,3 +75,15 @@ test('pause removes residual motion before independent column rotation',()=>{
   for(const key of ['boom','knuckle','extension'])assert.ok(Math.abs(motion.pose[key]-fixed[key])<1e-10);
   assert.ok(motion.pose.rotation>269);
 });
+test('the working preset shows a bent elbow and the guided path stays continuous',()=>{
+  const work=sequencePose(58);
+  assert.equal(work.rotation,0);
+  assert.ok(work.boom>0 && work.knuckle+work.boom<0);
+  assert.ok(isPoseClear(work));
+  for (const boundary of [18,48,54,62,69]) {
+    const before=sequencePose(boundary-1e-5),after=sequencePose(boundary+1e-5);
+    for(const key of ['boom','knuckle','extension']){
+      assert.ok(Math.abs(after[key]-before[key])<.001,`${key} jumps at ${boundary}%`);
+    }
+  }
+});
