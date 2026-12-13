@@ -6,6 +6,14 @@ Atelier interactif de la PK 53002 SH, en français, adapté au téléphone et au
 
 [Ouvrir l’atelier](https://cleementt26.github.io/palfinger-atelier-3d/) · [Dépôt GitHub](https://github.com/cleementt26/palfinger-atelier-3d)
 
+## Prise en main
+
+- **Commandes** regroupe les trois positions illustrées, la lecture dans les deux sens et le réglage indépendant des articulations. Le menu sous le curseur de déploiement donne accès aux quatre étapes de la séquence. La position intermédiaire montre le coude fléchi et la colonne à 0°.
+- **Inspection** affiche le rôle de chaque ensemble et les mesures de la maquette. Sélectionnez une pièce directement dans la scène ou avec son numéro, puis choisissez « Voir en gros plan ».
+- **Fiche technique** regroupe le rendu de référence, les données publiées, les variantes et la brochure.
+- Sur téléphone, faites glisser un doigt pour tourner, pincez pour zoomer et faites glisser deux doigts pour décaler la vue. La barre de caméra permet de passer du trois-quarts au profil ou au dessus. Le trièdre suit le point de vue. Les graduations au sol sont des repères graphiques.
+- La navigation et la caméra restent accessibles pendant le défilement du panneau. Le bouton d’aide récapitule les gestes. La touche Échap permet de quitter la vue agrandie.
+
 ## Développement et compilation
 
 L’application fonctionne entièrement dans le navigateur avec React, Three.js et Vite. Aucun compte, serveur applicatif, service de données ou variable d’environnement n’est nécessaire. Les images et le logo sont inclus dans le dépôt.
@@ -46,8 +54,10 @@ La configuration Vite utilise `base: "./"`, et les images ainsi que le favicon o
 - `components/ui/`, `lib/utils.ts` : quatre composants d’interface et utilitaires.
 - `app/globals.css`, `vendor/` : styles et dépendance CSS locale avec sa licence.
 - `public/brand/`, `public/reference/` : logo officiel et image de référence.
-- `tests/` : huit tests de mécanique exécutés avec le moteur natif de Node.js.
+- `tests/` : neuf tests de mécanique exécutés avec le moteur natif de Node.js.
 - `docs/` : copie compilée et versionnée pour GitHub Pages.
+
+Les typographies Inter et Barlow Condensed sont servies localement depuis `public/`. Leurs licences SIL Open Font License sont jointes dans ce même dossier. Le rendu 3D, React et le code de l’atelier sont compilés en fichiers distincts pour réutiliser les bibliothèques en cache.
 
 ## Mouvement et inspection
 
@@ -59,9 +69,9 @@ La configuration Vite utilise `base: "./"`, et les images ainsi que le favicon o
 - Commandes indépendantes du bras principal, du coude, du télescopage et de la rotation continue de colonne.
 - Séquence guidée en quatre phases, lecture dans les deux sens, pause et vitesses de présentation ×0,25 / ×0,5 / ×1.
 - Retour du mode manuel vers la séquence par rentrée des extensions, relèvement puis repli, sans saut de position.
-- Calcul des mouvements selon le temps écoulé, indépendant de la fréquence du rendu. Tracé du crochet, transparence des structures et axes visibles, gros plan sur le renvoi choisi.
+- Calcul des mouvements selon le temps écoulé, indépendant de la fréquence du rendu. Tracé du crochet, transparence des structures et axes visibles, gros plan sur l’ensemble choisi.
 - Affichage des angles réellement dessinés, des courses relatives des vérins et de la sortie de chaque télescope.
-- Sur téléphone, la vue reste visible au-dessus des commandes pendant le défilement.
+- Sur téléphone, la vue reste visible au-dessus des commandes pendant le défilement du panneau.
 - Rendu WebGL avec ombres, secours 3D SVGRenderer si WebGL est indisponible. Rendu au repos suspendu et mises à jour de mesures limitées aux changements.
 
 ## Géométrie et rendu
@@ -104,7 +114,7 @@ Aucune charge admissible n’est calculée. La portée réelle ne se déduit pas
 
 `node --experimental-strip-types --test tests/crane-kinematics.test.mjs`
 
-Huit tests couvrent la fermeture des deux chaînes sur 2 001 angles chacune, l’absence de point mort dans les plages représentées, les pistons dans les fûts, les six courses et recouvrements, 4 001 positions de la séquence, les butées de démonstration, la continuité du retour depuis le mode manuel, la rotation au-delà de 360°, l’arrêt sans dérive après pause, et l’invariance du mouvement à 30/60/120 Hz.
+Neuf tests couvrent la continuité de la position de travail, la fermeture des deux chaînes sur 2 001 angles chacune, l’absence de point mort dans les plages représentées, les pistons dans les fûts, les six courses et recouvrements, 4 001 positions de la séquence, les butées de démonstration, la continuité du retour depuis le mode manuel, la rotation au-delà de 360°, l’arrêt sans dérive après pause, et l’invariance du mouvement à 30/60/120 Hz.
 
 Le contrôle TypeScript et la compilation Vite complètent ces tests. La vérification visuelle doit couvrir une largeur de téléphone et une largeur de bureau, ainsi que le chargement du logo et de la photo sous le chemin GitHub Pages. Le rendu WebGL dispose d’un secours interactif SVG si le contexte GPU n’est pas disponible ; les tests cinématiques ne vérifient pas le rendu graphique.
 
